@@ -1,0 +1,631 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap');
+
+:root {
+  /* Surface — like a table, like paper */
+  --surface: #f6f3ed;
+  --surface-warm: #f0ebe1;
+  --surface-card: #faf9f6;
+
+  /* Ink — like something printed */
+  --ink: #2d2a26;
+  --ink-soft: #4a4640;
+  --ink-faded: #7d786f;
+
+  /* Wood & Earth — game pieces, table edges */
+  --wood: #5c4a3d;
+  --wood-deep: #3d312a;
+  --clay: #8b7355;
+
+  /* Accent — the kiwi green, but muted */
+  --accent: #a8c545;
+  --accent-soft: rgba(168, 197, 69, 0.15);
+
+  /* Player piece colors — from board game imagery */
+  --player-green: #5a9a8a;
+  --player-coral: #d4847a;
+  --player-blue: #6b8fa8;
+  --player-gold: #e5c064;
+
+  /* Edges & shadows — subtle, ambient */
+  --edge: rgba(45, 42, 38, 0.08);
+  --shadow-soft: 0 2px 8px rgba(45, 42, 38, 0.06);
+  --shadow-card: 0 1px 3px rgba(45, 42, 38, 0.08), 0 4px 12px rgba(45, 42, 38, 0.04);
+
+  /* Corners & tactility */
+  --radius: 6px;
+  --radius-wonky: 7px 6px 9px 6px;
+  --shadow-paper: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 1px 2px rgba(45, 42, 38, 0.1), 0 10px 24px rgba(45, 42, 38, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 17px;
+}
+
+body {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  /* Paper texture — subtle grain */
+  background-image:
+    radial-gradient(1200px 720px at 20% -10%, rgba(168, 197, 69, 0.06), transparent 55%),
+    radial-gradient(900px 560px at 110% 10%, rgba(92, 74, 61, 0.05), transparent 60%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3 {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+a {
+  color: var(--wood);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--wood-deep);
+}
+
+/* ==================== */
+/* APP SHELL            */
+/* ==================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header — like a wooden shelf edge */
+.topbar {
+  padding: 1.1rem 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--edge);
+  background: var(--surface);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 10px 26px rgba(45, 42, 38, 0.04);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.brand-logo {
+  height: 96px;
+  width: auto;
+  transform: translateY(1px);
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.95rem;
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  border-radius: var(--radius);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.nav-link:hover {
+  background: var(--edge);
+  color: var(--ink);
+}
+
+.nav-link:active {
+  transform: translateY(1px);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid rgba(168, 197, 69, 0.65);
+  outline-offset: 3px;
+}
+
+.nav-link--active {
+  background: var(--wood);
+  color: var(--surface-card);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+/* Main */
+.page-body {
+  flex: 1;
+}
+
+/* Footer — quiet, grounded */
+.footer {
+  padding: 2.1rem 2.25rem;
+  background: var(--wood-deep);
+  color: var(--surface-warm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-logo {
+  height: 40px;
+  opacity: 0.9;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--surface-warm);
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.footer-links a:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+/* ==================== */
+/* HOME PAGE            */
+/* ==================== */
+
+.home {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3.5rem 1.75rem 5.5rem;
+}
+
+/* Hero — not loud, just present, with atmospheric board game background */
+.hero-wrapper {
+  position: relative;
+  margin-bottom: 4.25rem;
+  padding: 2.5rem 0 3rem;
+  margin-left: -1.75rem;
+  margin-right: -1.75rem;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: -20%;
+  right: -15%;
+  width: 65%;
+  height: 140%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.07;
+  filter: saturate(0.6) contrast(1.1);
+  pointer-events: none;
+  mask-image: linear-gradient(to left, rgba(0,0,0,0.5) 0%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.5) 0%, transparent 85%);
+}
+
+.hero {
+  position: relative;
+  max-width: 640px;
+}
+
+.hero h1 {
+  font-size: 2.45rem;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+/* Philosophy — cards on a table */
+.philosophy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 4.25rem;
+}
+
+.philosophy-card {
+  background: var(--surface-card);
+  padding: 2rem;
+  border-radius: var(--radius-wonky);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid var(--edge);
+}
+
+.card-marker {
+  display: inline-block;
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faded);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--edge);
+}
+
+.philosophy-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.philosophy-card p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+/* Section intros */
+.section-intro {
+  margin-bottom: 2rem;
+  max-width: 520px;
+}
+
+.section-intro h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-intro p {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* Games section */
+.games-section {
+  margin-bottom: 4.25rem;
+}
+
+.game-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.game-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  background: var(--surface-card);
+  padding: 1.5rem;
+  padding-left: 1.25rem;
+  border-radius: var(--radius-wonky);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--edge);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+/* Player piece colored borders */
+.game-tile--green { border-left-color: var(--player-green); }
+.game-tile--coral { border-left-color: var(--player-coral); }
+.game-tile--blue { border-left-color: var(--player-blue); }
+
+.game-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-paper), 0 14px 34px rgba(45, 42, 38, 0.05);
+}
+
+.game-tile:active {
+  transform: translateY(0px);
+  box-shadow: var(--shadow-paper);
+}
+
+.game-tile-mark {
+  width: 52px;
+  height: 52px;
+  background: var(--wood);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border-radius: var(--radius-wonky);
+  flex-shrink: 0;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+}
+
+.game-tile-content h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.game-tile-content p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-faded);
+}
+
+/* Approach — a single card, centered */
+.approach {
+  background: var(--surface-card);
+  padding: 2.5rem;
+  border-radius: var(--radius-wonky);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid var(--edge);
+  border-left: 3px solid var(--accent);
+  margin-bottom: 4.25rem;
+  text-align: center;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.approach blockquote {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.approach cite {
+  font-size: 0.85rem;
+  color: var(--ink-faded);
+  font-style: normal;
+}
+
+/* Audience section */
+.audience-section {
+  margin-bottom: 4.25rem;
+}
+
+.audience-traits {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.trait {
+  flex: 1;
+  text-align: center;
+  padding: 1.5rem 1.15rem;
+  background: var(--surface-card);
+  border-radius: var(--radius-wonky);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid var(--edge);
+}
+
+.trait span {
+  display: block;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.4rem;
+  color: var(--wood);
+  margin-bottom: 0.5rem;
+}
+
+.trait p {
+  font-size: 0.85rem;
+  color: var(--ink-faded);
+}
+
+/* News section */
+.news-section {
+  margin-bottom: 4.25rem;
+}
+
+.news-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--surface-card);
+  border-radius: var(--radius-wonky);
+  box-shadow: var(--shadow-paper);
+  border: 1px solid var(--edge);
+  overflow: hidden;
+}
+
+.news-item {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--edge);
+  transition: background 0.15s ease;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+}
+
+.news-item:hover {
+  background: var(--surface-warm);
+}
+
+.news-item time {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-faded);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.news-item h3 {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Closing */
+.closing {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  border-top: 1px solid var(--edge);
+}
+
+.closing p {
+  font-size: 1rem;
+  color: var(--ink-faded);
+  max-width: 480px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.75;
+}
+
+.closing-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.closing-links a {
+  font-size: 0.9rem;
+  color: var(--wood);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--edge);
+  transition: border-color 0.15s ease;
+}
+
+.closing-links a:hover {
+  border-color: var(--wood);
+}
+
+/* Placeholder page */
+.placeholder-page {
+  text-align: center;
+  padding: 4.5rem 2rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.placeholder-page h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.placeholder-page p {
+  color: var(--ink-faded);
+  margin-bottom: 2rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 0.75rem 1.35rem;
+  background: var(--wood);
+  color: var(--surface-card);
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.9rem;
+  border-radius: var(--radius);
+  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+.btn-primary:hover {
+  background: var(--wood-deep);
+  color: var(--surface-card);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid rgba(168, 197, 69, 0.65);
+  outline-offset: 4px;
+}
+
+/* ==================== */
+/* RESPONSIVE           */
+/* ==================== */
+
+@media (max-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .brand-logo {
+    height: 84px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .home {
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  .hero-wrapper {
+    margin-bottom: 3rem;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .hero-bg {
+    opacity: 0.05;
+    width: 80%;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .philosophy {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .audience-traits {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link,
+  .game-tile,
+  .btn-primary,
+  .news-item {
+    transition: none !important;
+  }
+}
